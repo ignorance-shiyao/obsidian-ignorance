@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-On macOS, Obsidian’s translucent window setting lets native vibrancy show through the title bar and sidebars in the Ignorance palette. On iOS, floating navigation uses theme-tinted glass. Both use solid surfaces when the host reports reduced transparency or increased contrast.
+On macOS, Obsidian’s translucent window setting lets native vibrancy show through the title bar and sidebars in the Ignorance palette. The active tab has a rounded outline, and the note pane keeps a solid background. On iOS, the floating navigation and note actions use a tinted gradient with a thin outline, while keeping Obsidian’s touch targets and safe areas. Both platforms use solid surfaces when the host reports reduced transparency or increased contrast.
 
 ## 1.0.24
 Diagrams drawn by Obsidian 1.13 follow the theme without the plugin: nodes sit on a light accent wash, connectors are softer, and charts use the theme palette, in light and dark.

@@ -297,10 +297,25 @@ body.ib-header-path .workspace-leaf-content:not(.ib-path-shown) .view-header-tit
   background: var(--background-primary);
 }
 
+/* The active tab has a full outline so it reads as a control on the glass. */
+.is-translucent:not(.is-fullscreen) .mod-root .workspace-tab-header.is-active {
+  --tab-curve: 0px;
+  --tab-outline-width: 0px;
+  border-color: var(--ib-border-strong);
+  border-radius: var(--ib-radius-lg);
+  box-shadow: none;
+}
+
 /* Keep Obsidian's safe-area, keyboard and edge-mask behavior on iOS. */
 .is-ios.is-floating-nav .mod-raised {
   --raised-background: color-mix(in srgb, var(--background-secondary) 82%, transparent);
   --raised-blur: blur(16px) saturate(1.25);
+}
+
+.is-ios.is-floating-nav .mod-raised:where(.mobile-navbar, .view-actions) {
+  --raised-background: linear-gradient(color-mix(in srgb, var(--background-primary) 94%, transparent), color-mix(in srgb, var(--background-secondary) 86%, transparent));
+  --raised-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ib-border-strong) 65%, transparent), var(--ib-shadow-float);
+  --icon-color: var(--text-normal);
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
