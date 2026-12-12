@@ -236,40 +236,6 @@
   background-color: transparent;
 }
 
-/* macOS 半透明窗口
- *
- * Obsidian forces `background-color: transparent !important` on a fixed list of
- * surfaces under `.is-translucent:not(.is-fullscreen) X` — three classes plus
- * !important. Anything less specific loses, which is why tinting the layers
- * underneath never showed. The traffic-light strip is the ribbon's ::before,
- * and it is on that list too. Prefixing with `body` outranks it.
- */
-body.is-translucent:not(.is-fullscreen) .app-container:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .workspace-tabs .workspace-leaf:not(#_ib) {
-  background-color: var(--ib-bg-primary);
-}
-
-body.is-translucent:not(.is-fullscreen) .titlebar:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .titlebar-inner:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .titlebar-button-container:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .sidebar-toggle-button:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .workspace-ribbon.mod-left:not(#_ib):before,
-body.is-translucent:not(.is-fullscreen) .workspace-tabs.mod-top > .workspace-tab-header-container:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .mod-top .workspace-tab-header-container:not(#_ib) {
-  background-color: var(--ib-bg-chrome);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-body.is-translucent:not(.is-fullscreen) .workspace-ribbon.mod-left:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .workspace-split.mod-left-split:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .workspace-split.mod-right-split:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .mod-left-split .workspace-tab-header-container:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .mod-right-split .workspace-tab-header-container:not(#_ib),
-body.is-translucent:not(.is-fullscreen) .workspace-sidedock-vault-profile:not(#_ib) {
-  background-color: var(--ib-bg-secondary);
-}
-
 /* Note header: the folder path (Obsidian's breadcrumb) shows only where
    Ignorance Advanced found room for it (.ib-path-shown) or the user expanded
    it with the folder button; otherwise just the file name. Without the plugin
@@ -313,3 +279,37 @@ body.ib-header-path .workspace-leaf-content:not(.ib-path-shown) .view-header-tit
   background: var(--background-modifier-hover);
 }
 
+/* Obsidian enables macOS sidebar vibrancy in the native window when translucency
+   is on. Let that material show through the chrome under one theme tint. */
+.is-translucent:not(.is-fullscreen) {
+  --workspace-background-translucent: color-mix(in srgb, var(--ib-bg-chrome) 82%, transparent);
+}
+
+.is-translucent:not(.is-fullscreen) .titlebar:not(#_ib) {
+  background: var(--workspace-background-translucent);
+}
+
+.is-translucent:not(.is-fullscreen) :is(.titlebar-inner, .titlebar-button-container, .workspace-ribbon, .workspace-split, .workspace-tabs, .workspace-tab-header-container, .workspace-tab-header-container-inner):not(#_ib) {
+  background: transparent;
+}
+
+.is-translucent:not(.is-fullscreen) .mod-root .workspace-leaf-content {
+  background: var(--background-primary);
+}
+
+/* Keep Obsidian's safe-area, keyboard and edge-mask behavior on iOS. */
+.is-ios.is-floating-nav .mod-raised {
+  --raised-background: color-mix(in srgb, var(--background-secondary) 82%, transparent);
+  --raised-blur: blur(16px) saturate(1.25);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .is-translucent:not(.is-fullscreen) {
+    --workspace-background-translucent: var(--ib-bg-chrome);
+  }
+  .is-ios.is-floating-nav .mod-raised {
+    --raised-background: var(--background-secondary);
+    --raised-blur: none;
+    --raised-mask-display: none;
+  }
+}
