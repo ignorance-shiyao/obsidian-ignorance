@@ -16,67 +16,66 @@
  * 正文元素（引用、高亮、键帽、脚注、折叠块、复选框、定义列表、表格）
  * 从插件迁回主题，只装主题也能得到同样的样式。放在最前面：之后的主题规则在同等特异性时仍优先。
  * -------------------------------------------------------------------------- */
-.markdown-rendered blockquote:not(.slide-surface blockquote) {
-  position: relative;
-  /* 淡底与紧凑留白延续纸面正文的阅读节奏。 */
-  background: var(--ib-quote-bg);
-  border: 0;
-  border-radius: var(--ib-radius-lg, 12px);
-  padding: var(--ib-space-4) var(--ib-space-5) var(--ib-space-4) var(--ib-quote-inset);
-  color: var(--ib-text-primary);
-  font-family: var(--ib-font-serif);
-  font-size: var(--ib-quote-size);
-  line-height: var(--ib-quote-leading);
-  font-weight: 400;
+.markdown-rendered {
+  & blockquote:not(.slide-surface blockquote) {
+    position: relative;
+    /* 淡底与紧凑留白延续纸面正文的阅读节奏。 */
+    background: var(--ib-quote-bg);
+    border: 0;
+    border-radius: var(--ib-radius-lg, 12px);
+    padding: var(--ib-space-4) var(--ib-space-5) var(--ib-space-4) var(--ib-quote-inset);
+    color: var(--ib-text-primary);
+    font-family: var(--ib-font-serif);
+    font-size: var(--ib-quote-size);
+    line-height: var(--ib-quote-leading);
+    font-weight: 400;
+    & > p { font-size: inherit; line-height: inherit; }
+    &::before { content: none; }
+    &::after {
+      content: "“";
+      position: absolute;
+      inset: var(--ib-space-3) auto auto var(--ib-space-3);
+      color: var(--ib-accent-brand);
+      font-family: var(--ib-font-serif);
+      font-size: var(--ib-quote-mark-size);
+      line-height: 1;
+      opacity: var(--ib-quote-mark-opacity);
+      pointer-events: none;
+    }
+    & cite {
+      display: block;
+      text-align: right;
+      color: var(--ib-text-muted);
+      font-family: var(--ib-font-sans);
+      font-size: var(--ib-tiny-size);
+      line-height: var(--ib-tiny-leading);
+      font-weight: normal;
+      font-style: normal;
+    }
+  }
+  & blockquote blockquote:not(.slide-surface blockquote) {
+    background: color-mix(in srgb, var(--ib-accent-brand) 5%, transparent);
+    padding-inline-start: var(--ib-space-5);
+    &::after { content: none; }
+  }
 }
-.markdown-rendered blockquote:not(.slide-surface blockquote) > p {
-  font-size: inherit;
-  line-height: inherit;
+
+.callout:not(.slide-surface .callout) {
+  & .callout-title {
+    font-size: var(--ib-callout-heading-size);
+    font-weight: var(--ib-heading-bold);
+    color: var(--ib-callout-semantic-text, rgb(var(--callout-color)));
+  }
+  & .callout-content,
+  & .callout-content :is(p, li) {
+    font-size: var(--ib-callout-text-size);
+    line-height: var(--ib-callout-leading);
+  }
 }
-.markdown-rendered blockquote:not(.slide-surface blockquote)::before { content: none; }
-.markdown-rendered blockquote:not(.slide-surface blockquote)::after {
-  content: "“";
-  position: absolute;
-  inset: var(--ib-space-3) auto auto var(--ib-space-3);
-  color: var(--ib-accent-brand);
-  font-family: var(--ib-font-serif);
-  font-size: var(--ib-quote-mark-size);
-  line-height: 1;
-  opacity: var(--ib-quote-mark-opacity);
-  pointer-events: none;
-}
-.markdown-rendered blockquote blockquote:not(.slide-surface blockquote) {
-  background: color-mix(in srgb, var(--ib-accent-brand) 5%, transparent);
-  padding-inline-start: var(--ib-space-5);
-}
-.markdown-rendered blockquote blockquote:not(.slide-surface blockquote)::after { content: none; }
-.markdown-rendered blockquote:not(.slide-surface blockquote) cite {
-  display: block;
-  text-align: right;
-  color: var(--ib-text-muted);
-  font-family: var(--ib-font-sans);
-  font-size: var(--ib-tiny-size);
-  line-height: var(--ib-tiny-leading);
-  font-weight: normal;
-  font-style: normal;
-}
-.callout:not(.slide-surface .callout) .callout-title {
-  font-size: var(--ib-callout-heading-size);
-  font-weight: var(--ib-heading-bold);
-  color: var(--ib-callout-semantic-text, rgb(var(--callout-color)));
-}
-.callout:not(.slide-surface .callout) .callout-content,
-.callout:not(.slide-surface .callout) .callout-content :is(p, li) {
-  font-size: var(--ib-callout-text-size);
-  line-height: var(--ib-callout-leading);
-}
+
 .markdown-rendered table,
 .markdown-source-view.mod-cm6 .cm-table-widget { font-variant-numeric: tabular-nums; }
-.markdown-rendered pre:not(.ibc-enhanced) { box-shadow: var(--ib-card-highlight), var(--ib-shadow-1); transition: border-color var(--ib-dur-fast) var(--ib-ease-out); }
-.markdown-rendered pre:not(.ibc-enhanced):hover { border-color: var(--ib-border-strong); }
-.markdown-rendered del:not(.slide-surface del) {
-  text-decoration: line-through;
-}
+
 .markdown-rendered mark:not(.slide-surface mark),
 .markdown-source-view.mod-cm6 .cm-highlight,
 .theme-dark .markdown-source-view.mod-cm6 .cm-highlight {
@@ -85,82 +84,89 @@
   border-radius: var(--ib-radius-xs);
   box-shadow: none;
 }
-.markdown-rendered mark[data-highlight="red"]:not(.slide-surface mark),
-.markdown-rendered mark[data-highlight="orange"]:not(.slide-surface mark),
-.markdown-rendered mark[data-highlight="green"]:not(.slide-surface mark),
-.markdown-rendered mark[data-highlight="blue"]:not(.slide-surface mark),
-.markdown-rendered mark[data-highlight="purple"]:not(.slide-surface mark) {
-  color: var(--ib-text-primary);
-  background: var(--highlight-background);
+
+.markdown-rendered {
+  & pre:not(.ibc-enhanced) {
+    box-shadow: var(--ib-card-highlight), var(--ib-shadow-1);
+    transition: border-color var(--ib-dur-fast) var(--ib-ease-out);
+    &:hover { border-color: var(--ib-border-strong); }
+  }
+  & del:not(.slide-surface del) { text-decoration: line-through; }
+  & mark:not(.slide-surface mark) {
+    &:is([data-highlight="red"], [data-highlight="orange"], [data-highlight="green"], [data-highlight="blue"], [data-highlight="purple"]) {
+      color: var(--ib-text-primary);
+      background: var(--highlight-background);
+    }
+    &[data-highlight="red"] { --highlight-background: var(--highlight-background-red); }
+    &[data-highlight="orange"] { --highlight-background: var(--highlight-background-orange); }
+    &[data-highlight="green"] { --highlight-background: var(--highlight-background-green); }
+    &[data-highlight="blue"] { --highlight-background: var(--highlight-background-blue); }
+    &[data-highlight="purple"] { --highlight-background: var(--highlight-background-purple); }
+  }
+  & input[type="checkbox"]:not(.slide-surface input) {
+    --checkbox-radius: var(--ib-task-radius);
+    border-radius: var(--ib-task-radius);
+    accent-color: var(--ib-accent-solid);
+  }
+  & kbd:not(.slide-surface kbd) {
+    display: inline-block;
+    padding: 6px 10px;
+    border: var(--ib-border-1) solid var(--ib-border-default);
+    border-radius: var(--ib-key-radius);
+    background: var(--ib-bg-secondary);
+    color: var(--ib-text-primary);
+    font-size: var(--ib-key-size);
+    font-weight: 600;
+    line-height: 1.2;
+    vertical-align: middle;
+    box-shadow: none;
+  }
+  & dl:not(.slide-surface dl) {
+    font-size: var(--ib-definition-size);
+    line-height: var(--ib-definition-leading);
+    color: var(--ib-text-secondary);
+  }
+  & dl :is(dt, dd) { line-height: inherit; }
+  & details:not(.slide-surface details) {
+    padding: var(--ib-space-2) var(--ib-space-4);
+    border: var(--ib-border-1) solid var(--ib-border-default);
+    border-radius: var(--ib-details-radius);
+    background: var(--ib-bg-secondary);
+    & > summary {
+      color: var(--ib-text-primary);
+      font-size: var(--ib-details-title-size);
+      font-weight: var(--ib-heading-bold);
+      cursor: pointer;
+    }
+  }
+  & details > summary::marker { color: var(--ib-accent-solid); }
+  & details[open] > summary + * { margin-top: var(--ib-space-3); }
+  & .footnotes:not(.slide-surface .footnotes) {
+    margin-top: var(--ib-space-5);
+    padding-top: var(--ib-space-3);
+    border-top: var(--ib-border-1) solid var(--ib-divider);
+    color: var(--ib-text-secondary);
+    font-size: var(--ib-footnote-size);
+    line-height: var(--ib-footnote-leading);
+  }
+  & .footnotes :is(p, li) {
+    font-size: var(--ib-footnote-size);
+    line-height: var(--ib-footnote-leading);
+    color: inherit;
+  }
+  & .footnotes > hr { display: none; }
+  & mark { font-family: inherit; border-radius: var(--ib-radius-xs); padding: 0 .12em; }
 }
-.markdown-rendered mark[data-highlight="red"]:not(.slide-surface mark) { --highlight-background: var(--highlight-background-red); }
-.markdown-rendered mark[data-highlight="orange"]:not(.slide-surface mark) { --highlight-background: var(--highlight-background-orange); }
-.markdown-rendered mark[data-highlight="green"]:not(.slide-surface mark) { --highlight-background: var(--highlight-background-green); }
-.markdown-rendered mark[data-highlight="blue"]:not(.slide-surface mark) { --highlight-background: var(--highlight-background-blue); }
-.markdown-rendered mark[data-highlight="purple"]:not(.slide-surface mark) { --highlight-background: var(--highlight-background-purple); }
-.markdown-rendered input[type="checkbox"]:not(.slide-surface input) {
-  --checkbox-radius: var(--ib-task-radius);
-  border-radius: var(--ib-task-radius);
-  accent-color: var(--ib-accent-solid);
+
+.markdown-reading-view:not(.ibp-book-host) .el-table > table {
+  overflow: visible;
+  & tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; }
+  & thead tr > :first-child {
+    z-index: 2;
+    &:not(#_ib) { background: var(--ib-table-heading-bg); }
+  }
 }
-.markdown-rendered kbd:not(.slide-surface kbd) {
-  display: inline-block;
-  padding: 6px 10px;
-  border: var(--ib-border-1) solid var(--ib-border-default);
-  border-radius: var(--ib-key-radius);
-  background: var(--ib-bg-secondary);
-  color: var(--ib-text-primary);
-  font-size: var(--ib-key-size);
-  font-weight: 600;
-  line-height: 1.2;
-  vertical-align: middle;
-  box-shadow: none;
-}
-.markdown-rendered dl:not(.slide-surface dl) {
-  font-size: var(--ib-definition-size);
-  line-height: var(--ib-definition-leading);
-  color: var(--ib-text-secondary);
-}
-.markdown-rendered dl dt,
-.markdown-rendered dl dd { line-height: inherit; }
-.markdown-rendered details:not(.slide-surface details) {
-  padding: var(--ib-space-2) var(--ib-space-4);
-  border: var(--ib-border-1) solid var(--ib-border-default);
-  border-radius: var(--ib-details-radius);
-  background: var(--ib-bg-secondary);
-}
-.markdown-rendered details:not(.slide-surface details) > summary {
-  color: var(--ib-text-primary);
-  font-size: var(--ib-details-title-size);
-  font-weight: var(--ib-heading-bold);
-  cursor: pointer;
-}
-.markdown-rendered details > summary::marker { color: var(--ib-accent-solid); }
-.markdown-rendered details[open] > summary + * { margin-top: var(--ib-space-3); }
-.markdown-rendered .footnotes:not(.slide-surface .footnotes) {
-  margin-top: var(--ib-space-5);
-  padding-top: var(--ib-space-3);
-  border-top: var(--ib-border-1) solid var(--ib-divider);
-  color: var(--ib-text-secondary);
-  font-size: var(--ib-footnote-size);
-  line-height: var(--ib-footnote-leading);
-}
-.markdown-rendered .footnotes p,
-.markdown-rendered .footnotes li {
-  font-size: var(--ib-footnote-size);
-  line-height: var(--ib-footnote-leading);
-  color: inherit;
-}
-.markdown-rendered .footnotes > hr { display: none; }
-.markdown-reading-view:not(.ibp-book-host) .el-table > table { overflow: visible; }
-.markdown-reading-view:not(.ibp-book-host) .el-table > table tr > :first-child {
-  position: sticky; inset-inline-start: 0; z-index: 1;
-}
-.markdown-reading-view:not(.ibp-book-host) .el-table > table thead tr > :first-child { z-index: 2;
-}
-.markdown-reading-view:not(.ibp-book-host) .el-table > table thead tr > :first-child:not(#_ib) {
-  background: var(--ib-table-heading-bg);
-}
+
 .markdown-reading-view table > caption {
   caption-side: top;
   text-align: start;
@@ -169,6 +175,3 @@
   font-weight: var(--ib-heading-bold);
   color: var(--ib-text-primary);
 }
-.markdown-rendered mark { font-family:inherit; border-radius:var(--ib-radius-xs); padding:0 .12em; }
-
-

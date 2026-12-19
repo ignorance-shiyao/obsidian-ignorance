@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { transform } from "lightningcss";
 import { sourceFiles, sourceText } from "./source.mjs";
-const { code, warnings } = transform({ filename: "theme.css", code: Buffer.from(sourceText()), minify: true, targets: { chrome: 120 << 16 } });
+const { code, warnings } = transform({ filename: "theme.css", code: Buffer.from(sourceText()), minify: true, targets: { chrome: 128 << 16 } });
 if (warnings?.length) console.warn(warnings);
 // Style Settings reads this block from the installed file; minifying drops comments, so it is appended afterwards.
 const settings = readFileSync("scripts/style-settings.yml", "utf8").trimEnd();
